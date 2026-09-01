@@ -27,6 +27,7 @@ def play_game():
     while attempts < MAX_ATTEMPTS:
         guess = input(f"\nAttempt {attempts + 1}: Enter a 3-digit number: ")
 
+        attempts += 1
 
         if not (guess.isdigit() and len(guess) == 3):
             print("💀 Please enter exactly 3 digits (like 123).")
@@ -42,7 +43,6 @@ def play_game():
         print("Incorrect guess. Here are your hints:")
         for hint in give_hints(secret, guess):
             print("*", hint)
-        attempts += 1
 
     print(f"💀 Out of attempts. The password was {secret}.")
 
